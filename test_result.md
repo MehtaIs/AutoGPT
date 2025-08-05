@@ -249,11 +249,9 @@ metadata:
 
 test_plan:
   current_focus:
-    - "User Authentication System"
-    - "Robot Marketplace API"
-    - "Booking System"
     - "User Authentication UI"
     - "Robot Marketplace Interface"
+    - "Booking Management Dashboard"
   stuck_tasks: []
   test_all: true
   test_priority: "high_first"
