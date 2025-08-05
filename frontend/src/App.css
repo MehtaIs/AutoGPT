@@ -1,38 +1,198 @@
-.App {
-    text-align: center;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for the robotics platform */
+.robot-card {
+  transition: all 0.3s ease;
 }
 
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+.robot-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Button animations */
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 transform hover:scale-105;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.btn-secondary {
+  @apply border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-medium py-2 px-4 rounded-lg transition-all duration-200;
 }
 
-.App-link {
-    color: #61dafb;
+/* Status indicators */
+.status-pending {
+  @apply bg-yellow-100 text-yellow-800;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.status-accepted {
+  @apply bg-green-100 text-green-800;
+}
+
+.status-completed {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.status-cancelled {
+  @apply bg-red-100 text-red-800;
+}
+
+/* Category filters */
+.category-filter {
+  @apply flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 cursor-pointer;
+}
+
+.category-filter.active {
+  @apply bg-blue-600 text-white transform scale-105;
+}
+
+.category-filter:not(.active) {
+  @apply bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 hover:border-gray-400;
+}
+
+/* Navigation animations */
+.nav-link {
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+}
+
+.nav-link.active {
+  @apply bg-blue-100 text-blue-700;
+}
+
+.nav-link:not(.active) {
+  @apply text-gray-600 hover:text-gray-900 hover:bg-gray-50;
+}
+
+/* Loading animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Hero section animations */
+.hero-title {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-subtitle {
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.hero-buttons {
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Feature cards */
+.feature-card {
+  @apply p-8 rounded-xl transition-all duration-300 hover:transform hover:scale-105;
+}
+
+.feature-card.blue {
+  @apply bg-blue-50 hover:bg-blue-100;
+}
+
+.feature-card.green {
+  @apply bg-green-50 hover:bg-green-100;
+}
+
+.feature-card.purple {
+  @apply bg-purple-50 hover:bg-purple-100;
+}
+
+/* Robot specification table */
+.spec-table {
+  @apply space-y-2;
+}
+
+.spec-row {
+  @apply flex justify-between py-2 border-b border-gray-100;
+}
+
+.spec-label {
+  @apply text-gray-600 capitalize;
+}
+
+.spec-value {
+  @apply font-medium text-gray-900;
+}
+
+/* Service provider cards */
+.provider-card {
+  @apply bg-white rounded-xl shadow-lg p-6 transition-all duration-300 hover:shadow-xl hover:transform hover:scale-105;
+}
+
+/* Rating stars */
+.rating-star {
+  @apply text-yellow-400;
+}
+
+/* Responsive design improvements */
+@media (max-width: 640px) {
+  .hero-title {
+    @apply text-3xl;
+  }
+  
+  .category-filter {
+    @apply px-4 py-2 text-sm;
+  }
+}
+
+/* Custom color utilities for Swiss theme */
+.text-swiss-red {
+  color: #dc143c;
+}
+
+.bg-swiss-red {
+  background-color: #dc143c;
+}
+
+.border-swiss-red {
+  border-color: #dc143c;
+}
+
+/* Professional shadows */
+.shadow-professional {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-professional-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
